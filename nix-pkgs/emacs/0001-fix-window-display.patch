@@ -4,14 +4,14 @@ Date: Tue, 8 Sep 2026 20:40:07 +0800
 Subject: [PATCH] fix window display
 
 ---
- src/dispnew.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ src/dispnew.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/src/dispnew.c b/src/dispnew.c
 index dd799c62d02..553deabbe7b 100644
 --- a/src/dispnew.c
 +++ b/src/dispnew.c
-@@ -4450,6 +4450,15 @@ update_window (struct window *w)
+@@ -4450,6 +4450,16 @@ update_window (struct window *w)
    row = MATRIX_ROW (desired_matrix, 0);
    end = MATRIX_MODE_LINE_ROW (desired_matrix);
  
@@ -20,8 +20,9 @@ index dd799c62d02..553deabbe7b 100644
 +     safely be updated by moving rows from the previous glyph matrix:
 +     invisible overlays can leave pixels behind in rows that disappear.
 +     This mirrors the guard in `try_window_id'.  */
-+  if (w->last_overlay_modified
-+      != BUF_OVERLAY_MODIFF (XBUFFER (w->contents)))
++  if (BUFFERP (w->contents)
++      && w->last_overlay_modified
++         != BUF_OVERLAY_MODIFF (XBUFFER (w->contents)))
 +    desired_matrix->no_scrolling_p = true;
 +
    /* Take note of the tab line, if there is one.  We will
