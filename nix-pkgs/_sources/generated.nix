@@ -32,27 +32,27 @@
   };
   source-emacs-master = {
     pname = "source-emacs-master";
-    version = "7eaced7948f118a3a3cad47e2577158017ca3abf";
+    version = "9bf212f7a51f1130c323a9b90a256e622d825027";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "7eaced7948f118a3a3cad47e2577158017ca3abf";
+      rev = "9bf212f7a51f1130c323a9b90a256e622d825027";
       fetchSubmodules = false;
-      sha256 = "sha256-ZcRTlMlydmEFRhCWtp54ZDc5nKuOdzD7qLAgJ1Gc3HA=";
+      sha256 = "sha256-j6ebarrLA6NuLanhJ4K+ksTvZ4iQjs61oYZUbNfHdxs=";
     };
-    date = "2026-10-07";
+    date = "2026-11-30";
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "9c38c2f42c0686df50fbe486aaccda84641f082e";
+    version = "4c64b495db42d806d9d023d7d8a93e899a41a28b";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "9c38c2f42c0686df50fbe486aaccda84641f082e";
+      rev = "4c64b495db42d806d9d023d7d8a93e899a41a28b";
       fetchSubmodules = false;
-      sha256 = "sha256-5bdLmiED/RXZ2cVWnrdv2gMdukKpDOQCaVSDHPxeW5c=";
+      sha256 = "sha256-i3mhCYlQBugaJg020he6qIQ6ReK/aCEyJbuSAbdAIU4=";
     };
-    date = "2026-09-26";
+    date = "2026-11-30";
   };
   source-librime-charcode = {
     pname = "source-librime-charcode";
@@ -68,15 +68,15 @@
   };
   source-librime-lua = {
     pname = "source-librime-lua";
-    version = "6f30968058a3ca83c47949308ef0ddc51a11a264";
+    version = "40a921789af817afbd8691a2f2a08b63812f1cc0";
     src = fetchFromGitHub {
       owner = "hchunhui";
       repo = "librime-lua";
-      rev = "6f30968058a3ca83c47949308ef0ddc51a11a264";
+      rev = "40a921789af817afbd8691a2f2a08b63812f1cc0";
       fetchSubmodules = false;
-      sha256 = "sha256-drq6xHgcXXyEAUdR3p+5OvJememQGOrI1a5WfJ0+oLU=";
+      sha256 = "sha256-pUQQlKGfCMre65FZhiTRg6oO4WeBluaJyXNlGAwHuFY=";
     };
-    date = "2026-09-30";
+    date = "2026-11-29";
   };
   source-librime-octagram = {
     pname = "source-librime-octagram";
@@ -104,14 +104,14 @@
   };
   source-zsh-jovial-theme = {
     pname = "source-zsh-jovial-theme";
-    version = "03df56571db2bad27c25655d31fd9ca1d43b9f0f";
+    version = "bad7c6fb8e184d3c04c3ed6e8e929edcda843c92";
     src = fetchFromGitHub {
       owner = "zthxxx";
       repo = "jovial";
-      rev = "03df56571db2bad27c25655d31fd9ca1d43b9f0f";
+      rev = "bad7c6fb8e184d3c04c3ed6e8e929edcda843c92";
       fetchSubmodules = false;
-      sha256 = "sha256-2P6hIHw9Wx6lV0xllYHzUUpnjF8+W71rXLsmEJwAOQE=";
+      sha256 = "sha256-rPBS1KIeSbb7Vk6LgJO9sOF9HqH1UNdLhwYEtkH29f4=";
     };
-    date = "2026-08-17";
+    date = "2026-11-19";
   };
 }
