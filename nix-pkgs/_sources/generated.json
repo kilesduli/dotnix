@@ -43,7 +43,7 @@
     },
     "source-emacs-master": {
         "cargoLock": null,
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "extract": null,
         "name": "source-emacs-master",
         "passthru": null,
@@ -55,16 +55,16 @@
             "name": null,
             "owner": "emacs-mirror",
             "repo": "emacs",
-            "rev": "9bf212f7a51f1130c323a9b90a256e622d825027",
-            "sha256": "sha256-j6ebarrLA6NuLanhJ4K+ksTvZ4iQjs61oYZUbNfHdxs=",
+            "rev": "b250b51baa087d850a4dc37b45a63a89755ee912",
+            "sha256": "sha256-DhaR3N1iODwbj+PPnzcq54k6lQkBW0Nwj4ZJXW1/pOI=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "9bf212f7a51f1130c323a9b90a256e622d825027"
+        "version": "b250b51baa087d850a4dc37b45a63a89755ee912"
     },
     "source-emacs-master-igc": {
         "cargoLock": null,
-        "date": "2026-11-30",
+        "date": "2026-12-01",
         "extract": null,
         "name": "source-emacs-master-igc",
         "passthru": null,
@@ -76,12 +76,12 @@
             "name": null,
             "owner": "emacs-mirror",
             "repo": "emacs",
-            "rev": "4c64b495db42d806d9d023d7d8a93e899a41a28b",
-            "sha256": "sha256-i3mhCYlQBugaJg020he6qIQ6ReK/aCEyJbuSAbdAIU4=",
+            "rev": "88ad7acdf880856bfa05afba93cbb1f001d8468f",
+            "sha256": "sha256-gWiJoP8453BD76IiejbwMxIcIhb4RTW1+jg0yDvvsm4=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "4c64b495db42d806d9d023d7d8a93e899a41a28b"
+        "version": "88ad7acdf880856bfa05afba93cbb1f001d8468f"
     },
     "source-librime-charcode": {
         "cargoLock": null,
@@ -166,6 +166,69 @@
             "type": "github"
         },
         "version": "657a923cd4c333e681dc943e6894e6f6d42d25b4"
+    },
+    "source-rime-kagiroi": {
+        "cargoLock": null,
+        "date": "2026-10-13",
+        "extract": null,
+        "name": "source-rime-kagiroi",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "rimeinn",
+            "repo": "rime-kagiroi",
+            "rev": "808a195415e6d7bd3a41b1747039d8459bfde207",
+            "sha256": "sha256-u9/lceUWRWY88MfcdVwyL7+hMlSonXrQi+0/aUOl5ec=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "808a195415e6d7bd3a41b1747039d8459bfde207"
+    },
+    "source-rime-moran": {
+        "cargoLock": null,
+        "date": "2026-11-30",
+        "extract": null,
+        "name": "source-rime-moran",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "rimeinn",
+            "repo": "rime-moran",
+            "rev": "da7d2e56cf0a6333768746855f9fd6895edeb8a3",
+            "sha256": "sha256-4LhBVRPRE3gcNoAEHXLKf6sg2MfrHKZDYVXbQYJlX7o=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "da7d2e56cf0a6333768746855f9fd6895edeb8a3"
+    },
+    "source-rime-prelude": {
+        "cargoLock": null,
+        "date": "2026-05-09",
+        "extract": null,
+        "name": "source-rime-prelude",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "rime",
+            "repo": "rime-prelude",
+            "rev": "082425ea0684bca36474415d4a0e8db9b016487e",
+            "sha256": "sha256-roHPpaAbsnQgnz6kupMz/kHFQWwshRYojNsdS5iFApI=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "082425ea0684bca36474415d4a0e8db9b016487e"
     },
     "source-zsh-jovial-theme": {
         "cargoLock": null,

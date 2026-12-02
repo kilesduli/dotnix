@@ -32,27 +32,27 @@
   };
   source-emacs-master = {
     pname = "source-emacs-master";
-    version = "9bf212f7a51f1130c323a9b90a256e622d825027";
+    version = "b250b51baa087d850a4dc37b45a63a89755ee912";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "9bf212f7a51f1130c323a9b90a256e622d825027";
+      rev = "b250b51baa087d850a4dc37b45a63a89755ee912";
       fetchSubmodules = false;
-      sha256 = "sha256-j6ebarrLA6NuLanhJ4K+ksTvZ4iQjs61oYZUbNfHdxs=";
+      sha256 = "sha256-DhaR3N1iODwbj+PPnzcq54k6lQkBW0Nwj4ZJXW1/pOI=";
     };
-    date = "2026-11-30";
+    date = "2026-12-01";
   };
   source-emacs-master-igc = {
     pname = "source-emacs-master-igc";
-    version = "4c64b495db42d806d9d023d7d8a93e899a41a28b";
+    version = "88ad7acdf880856bfa05afba93cbb1f001d8468f";
     src = fetchFromGitHub {
       owner = "emacs-mirror";
       repo = "emacs";
-      rev = "4c64b495db42d806d9d023d7d8a93e899a41a28b";
+      rev = "88ad7acdf880856bfa05afba93cbb1f001d8468f";
       fetchSubmodules = false;
-      sha256 = "sha256-i3mhCYlQBugaJg020he6qIQ6ReK/aCEyJbuSAbdAIU4=";
+      sha256 = "sha256-gWiJoP8453BD76IiejbwMxIcIhb4RTW1+jg0yDvvsm4=";
     };
-    date = "2026-11-30";
+    date = "2026-12-01";
   };
   source-librime-charcode = {
     pname = "source-librime-charcode";
@@ -101,6 +101,42 @@
       sha256 = "sha256-HdypebfmzreSdEQBwbvRG6sJZPASP+e8Tew+GrMnpOQ=";
     };
     date = "2023-10-17";
+  };
+  source-rime-kagiroi = {
+    pname = "source-rime-kagiroi";
+    version = "808a195415e6d7bd3a41b1747039d8459bfde207";
+    src = fetchFromGitHub {
+      owner = "rimeinn";
+      repo = "rime-kagiroi";
+      rev = "808a195415e6d7bd3a41b1747039d8459bfde207";
+      fetchSubmodules = false;
+      sha256 = "sha256-u9/lceUWRWY88MfcdVwyL7+hMlSonXrQi+0/aUOl5ec=";
+    };
+    date = "2026-10-13";
+  };
+  source-rime-moran = {
+    pname = "source-rime-moran";
+    version = "da7d2e56cf0a6333768746855f9fd6895edeb8a3";
+    src = fetchFromGitHub {
+      owner = "rimeinn";
+      repo = "rime-moran";
+      rev = "da7d2e56cf0a6333768746855f9fd6895edeb8a3";
+      fetchSubmodules = false;
+      sha256 = "sha256-4LhBVRPRE3gcNoAEHXLKf6sg2MfrHKZDYVXbQYJlX7o=";
+    };
+    date = "2026-11-30";
+  };
+  source-rime-prelude = {
+    pname = "source-rime-prelude";
+    version = "082425ea0684bca36474415d4a0e8db9b016487e";
+    src = fetchFromGitHub {
+      owner = "rime";
+      repo = "rime-prelude";
+      rev = "082425ea0684bca36474415d4a0e8db9b016487e";
+      fetchSubmodules = false;
+      sha256 = "sha256-roHPpaAbsnQgnz6kupMz/kHFQWwshRYojNsdS5iFApI=";
+    };
+    date = "2026-05-09";
   };
   source-zsh-jovial-theme = {
     pname = "source-zsh-jovial-theme";

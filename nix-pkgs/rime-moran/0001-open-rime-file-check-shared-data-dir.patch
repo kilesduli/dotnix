@@ -1,0 +1,23 @@
+--- a/lua/moran.lua
++++ b/lua/moran.lua
+@@ -14,6 +14,20 @@
+         log.error('moran: failed to open ' .. path .. ', error: ' .. err)
+     end
+ 
++    -- Case 1.5: rime_api shared data dir (e.g. Nix store / XDG rime-data)
++    if rime_api.get_shared_data_dir then
++        local shared_dir = rime_api.get_shared_data_dir()
++        if shared_dir and #shared_dir > 0 then
++            path = shared_dir .. pathsep .. rel_path
++            file, err = io.open(path)
++            if file then
++                return file
++            else
++                log.error('moran: failed to open ' .. path .. ', error: ' .. err)
++            end
++        end
++    end
++
+     -- Case 2: shared dir
+     if pathsep == '\\' then
+         return nil

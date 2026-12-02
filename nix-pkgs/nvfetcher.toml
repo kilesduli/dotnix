@@ -35,3 +35,19 @@ fetch.github = "emacs-mirror/emacs"
 src.git = "https://github.com/kanglmf/emacs-chinese-word-segmentation"
 fetch.github = "kanglmf/emacs-chinese-word-segmentation"
 git.fetchSubmodules = true
+
+[source-rime-moran]
+src.git = "https://github.com/rimeinn/rime-moran"
+src.branch = "trad"
+fetch.github = "rimeinn/rime-moran"
+
+[source-rime-prelude]
+src.git = "https://github.com/rime/rime-prelude"
+src.branch = "master"
+fetch.github = "rime/rime-prelude"
+
+[source-rime-kagiroi]
+src.git = "https://github.com/rimeinn/rime-kagiroi"
+src.branch = "main"
+fetch.github = "rimeinn/rime-kagiroi"
+

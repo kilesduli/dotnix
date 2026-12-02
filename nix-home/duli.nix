@@ -4,6 +4,7 @@
   imports = [
     ./part/cnws.nix
     ./part/emacs.nix
+    ./part/rime.nix
     ./part/zsh.nix
     ./part/mygo.nix
     ./config-duli.nix
