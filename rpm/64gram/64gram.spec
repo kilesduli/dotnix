@@ -16,13 +16,10 @@
 %global tde2e_commit 6d509061574d684117f74133056aa43df89022fc
 %global tde2e_shortcommit %(c=%{tde2e_commit}; echo ${c:0:7})
 
-%global wallet_engine_tag v0.0.7
-%global wallet_engine_version %(echo "%{wallet_engine_tag}" | sed 's/^v//')
-
 
 Name:           64gram-desktop
 Epoch:          1
-Version:        1.2.13
+Version:        1.2.15
 Release:        1%{?dist}
 
 # Application and 3rd-party modules licensing:
@@ -45,9 +42,7 @@ URL:            https://github.com/TDesktop-x64/tdesktop
 Summary:        Unofficial Telegram Desktop providing Windows 64bit build and extra features
 Source0:        %{name}-%{version}.tar.gz
 Source1:        https://github.com/tdlib/td/archive/%{tde2e_commit}/td-%{tde2e_shortcommit}.tar.gz
-Source2:        https://github.com/i582/wallet-engine/archive/%{wallet_engine_tag}.tar.gz#/wallet-engine-%{wallet_engine_version}.tar.gz
-Source3:        wallet-vendor.tar.gz
-Source4:        wallet-bindgen-vendor.tar.gz
+Source2:        twidget-vendor-%{version}.tar.gz
 
 Patch:          0001-feat-disable-sponsored-messages.patch
 Patch:          0002-feat-disable-saving-restrictions.patch
@@ -59,11 +54,8 @@ Patch:          https://codeberg.org/mochaa-rpms/64gram/raw/branch/rawhide/64Gra
 Patch:          https://codeberg.org/mochaa-rpms/64gram/raw/branch/rawhide/64Gram/1000-tde2e-use-tdlib.patch
 Patch:          https://codeberg.org/mochaa-rpms/64gram/raw/branch/rawhide/64Gram/1000-lib_tl-fix-cstring-include.patch
 
-# wallet_engine
-Patch1001:      https://raw.githubusercontent.com/desktop-app/patches/refs/heads/master/wallet-engine.patch
-
 Source600:      source-tarball.sh
-Source601:      wallet-vendor.sh
+Source601:      twidget-vendor.sh
 
 # Telegram Desktop require more than 8 GB of RAM on linking stage.
 # Disabling all low-memory architectures.
@@ -88,7 +80,7 @@ BuildRequires:  cmake(fmt)
 BuildRequires:  cmake(range-v3)
 BuildRequires:  cmake(tg_owt)
 BuildRequires:  cmake(tl-expected)
-BuildRequires:  cmake(ada)
+BuildRequires:  tdesktop-rust-static >= 1.2.15-2
 
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(gio-2.0)
@@ -116,10 +108,11 @@ BuildRequires:  pkgconfig(minizip)
 BuildRequires:  pkgconfig(openssl)
 %endif
 BuildRequires:  pkgconfig(opus)
+BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(pangoft2)
 BuildRequires:  pkgconfig(protobuf)
 BuildRequires:  pkgconfig(protobuf-lite)
 BuildRequires:  pkgconfig(rnnoise)
-BuildRequires:  pkgconfig(tlottie)
 BuildRequires:  pkgconfig(vpx)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(webkitgtk-6.0)
@@ -148,7 +141,8 @@ BuildRequires:  qt6-qtbase-static
 BuildRequires:  pkgconfig(openh264)
 BuildRequires:  xdg-desktop-portal
 BuildRequires:  flatpak
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  cargo
+BuildRequires:  rust
 
 
 Requires:       hicolor-icon-theme
@@ -172,23 +166,8 @@ Provides:       telegram%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 tar -xaf %{S:1}
 mv td-%{tde2e_commit} build-tde2e
 
-tar -xaf %{S:2}
-mv wallet-engine-%{wallet_engine_version} build-wallet_engine
-%patch -d build-wallet_engine -p1 1001
-
-mkdir -p build-wallet_engine/wallet-vendor
-tar -xaf %{S:3} -C build-wallet_engine/wallet-vendor
-
-mkdir -p build-wallet_engine/bindgen/cpp/wallet-bindgen-vendor
-tar -xaf %{S:4} -C build-wallet_engine/bindgen/cpp/wallet-bindgen-vendor 
-
-pushd build-wallet_engine
-%cargo_prep -v wallet-vendor
-popd
-
-pushd build-wallet_engine/bindgen/cpp
-%cargo_prep -v wallet-bindgen-vendor
-popd
+mkdir -p twidget-vendor .cargo
+tar -xaf %{S:2} -C twidget-vendor
 
 # Unbundling libraries... except minizip
 # hime and nimf is another input method, we don't need it.
@@ -207,19 +186,17 @@ sed -i 's/64Gram/Telegram/g' lib/xdg/io.github.tdesktop_x64.TDesktop.service
 sed -i 's/telegram-desktop/Telegram/' lib/xdg/io.github.tdesktop_x64.TDesktop.metainfo.xml
 
 %build
-( TOPDIR=$(pwd)
-  pushd build-wallet_engine
-  %cargo_build
-  popd
+cat > .cargo/config.toml <<EOF
+[source.crates-io]
+replace-with = "vendored-sources"
 
-  pushd build-wallet_engine/bindgen/cpp
-  %{__cargo} run %{__cargo_common_opts} --profile rpm \
-      --manifest-path ./Cargo.toml -- \
-      --library --out-dir $TOPDIR/build-wallet_engine/install/include/wallet_engine \
-      $TOPDIR/build-wallet_engine/target/rpm/libwallet_engine.so
-  popd
-)
+[source.vendored-sources]
+directory = "$PWD/twidget-vendor"
 
+[net]
+offline = true
+EOF
+export CARGO_HOME="$PWD/.cargo"
 
 %__cmake -S build-tde2e -B build-tde2e/build \
     -DCMAKE_INSTALL_PREFIX="$PWD/build-tde2e/install" \
@@ -246,8 +223,13 @@ sed -i 's/telegram-desktop/Telegram/' lib/xdg/io.github.tdesktop_x64.TDesktop.me
     -DDESKTOP_APP_DISABLE_CRASH_REPORTS:BOOL=ON \
     -DTDESKTOP_DISABLE_AUTOUPDATE:BOOL=ON \
     -Dtde2e_DIR="$PWD/build-tde2e/install/lib/cmake/tde2e" \
-    -DDESKTOP_APP_WALLET_ENGINE_LIBRARY="$PWD/build-wallet_engine/target/rpm/libwallet_engine.a" \
-    -DDESKTOP_APP_WALLET_ENGINE_INCLUDE_DIR="$PWD/build-wallet_engine/install/include/wallet_engine"
+    -DDESKTOP_APP_TDESKTOP_RUST_LIBRARY=%{_libdir}/libtdesktop_rust.a \
+    -DDESKTOP_APP_TLOTTIE_INCLUDE_DIR=%{_includedir}/tdesktop-rust/tlottie \
+    -DDESKTOP_APP_WALLET_ENGINE_INCLUDE_DIR=%{_includedir}/tdesktop-rust/wallet_engine \
+    -DDESKTOP_APP_TINYASR_INCLUDE_DIR=%{_includedir}/tdesktop-rust/tinyasr \
+    -DDESKTOP_APP_TINYLID_INCLUDE_DIR=%{_includedir}/tdesktop-rust/tinylid \
+    -DDESKTOP_APP_TMATH_INCLUDE_DIR=%{_includedir}/tdesktop-rust/tmath \
+    -DDESKTOP_APP_TMARKDOWN_INCLUDE_DIR=%{_includedir}/tdesktop-rust/tmarkdown
 %cmake_build
 
 %install
@@ -261,6 +243,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %doc README.md changelog.txt
 %license LICENSE LEGAL
 %{_bindir}/Telegram
+%{_libexecdir}/TelegramDesktop/
 %{_datadir}/applications/*.desktop
 %{_datadir}/icons/hicolor/*/apps/*.png
 %{_datadir}/icons/hicolor/*/apps/*.svg

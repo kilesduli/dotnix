@@ -1,8 +1,8 @@
 diff --git a/Telegram/CMakeLists.txt b/Telegram/CMakeLists.txt
-index 48b4b25..712e425 100644
+index a0844f4..91e9dfc 100644
 --- a/Telegram/CMakeLists.txt
 +++ b/Telegram/CMakeLists.txt
-@@ -2149,8 +2149,8 @@ else()
+@@ -3099,8 +3099,8 @@ else()
      )
  
      include(${cmake_helpers_loc}/external/glib/generate_dbus.cmake)
@@ -11,13 +11,13 @@ index 48b4b25..712e425 100644
 +    generate_dbus(Telegram org.freedesktop.portal. XdpBackground /usr/share/dbus-1/interfaces/org.freedesktop.portal.Background.xml)
 +    generate_dbus(Telegram org.freedesktop.portal. FlatpakPortal /usr/share/dbus-1/interfaces/org.freedesktop.portal.Flatpak.xml)
      generate_dbus(Telegram org.freedesktop. XdgNotifications ${src_loc}/platform/linux/org.freedesktop.Notifications.xml)
+     generate_dbus(Telegram org.freedesktop.login1. Logind ${src_loc}/platform/linux/org.freedesktop.login1.Manager.xml)
  endif()
- 
 diff --git a/Telegram/lib_base/CMakeLists.txt b/Telegram/lib_base/CMakeLists.txt
-index bcf2d6a..e47aae6 100644
+index 5ad2ede..a2a6c3f 100644
 --- a/Telegram/lib_base/CMakeLists.txt
 +++ b/Telegram/lib_base/CMakeLists.txt
-@@ -281,10 +281,10 @@ if (LINUX)
+@@ -280,10 +280,10 @@ if (LINUX)
      include(${cmake_helpers_loc}/external/glib/generate_dbus.cmake)
      generate_dbus(lib_base org.freedesktop. XdgDBus ${src_loc}/base/platform/linux/org.freedesktop.DBus.xml)
      generate_dbus(lib_base org.a11y. AtSpi ${src_loc}/base/platform/linux/org.a11y.Status.xml)

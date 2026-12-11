@@ -1,4 +1,3 @@
-Submodule cmake contains modified content
 diff --git a/cmake/external/tde2e/CMakeLists.txt b/cmake/external/tde2e/CMakeLists.txt
 index b9f0dd5..3a85549 100644
 --- a/cmake/external/tde2e/CMakeLists.txt
@@ -16,14 +15,14 @@ index b9f0dd5..3a85549 100644
      target_link_libraries(external_tde2e INTERFACE tde2e::tde2e)
      return()
 diff --git a/cmake/variables.cmake b/cmake/variables.cmake
-index 8c496c5..bb672d3 100644
+index 6d11ba5..75ce689 100644
 --- a/cmake/variables.cmake
 +++ b/cmake/variables.cmake
-@@ -30,6 +30,7 @@ cmake_dependent_option(DESKTOP_APP_DISABLE_X11_INTEGRATION "Disable all code for
+@@ -33,6 +33,7 @@ option(DESKTOP_APP_TEST_APPS "Build test apps, development only." OFF)
  option(DESKTOP_APP_LOTTIE_USE_CACHE "Use caching in lottie animations." ON)
  cmake_dependent_option(DESKTOP_APP_USE_ALLOCATION_TRACER "Use simple allocation tracer." OFF LINUX OFF)
  option(DESKTOP_APP_USE_PACKAGED_FONTS "Use preinstalled fonts instead of bundled patched ones." OFF)
 +option(DESKTOP_APP_USE_TD "Find tdlib using CMake instead of tde2e." OFF)
  option(DESKTOP_APP_DISABLE_CRASH_REPORTS "Disable crash report generation." ${no_special_target})
  option(DESKTOP_APP_DISABLE_AUTOUPDATE "Disable autoupdate." ${disable_autoupdate})
- option(DESKTOP_APP_DISABLE_QT_PLUGINS "Disable bundled Qt plugins." OFF)
+ option(DESKTOP_APP_DISABLE_PRIVATE_QT_API "Disable private Qt API use." OFF)

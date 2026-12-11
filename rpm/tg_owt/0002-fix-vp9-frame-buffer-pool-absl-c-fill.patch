@@ -1,0 +1,26 @@
+From d95b063713eb7652220f49deceab8b07fd366bb7 Mon Sep 17 00:00:00 2001
+From: duli <duli@localhost>
+Date: Fri, 11 Dec 2026 19:35:12 +0800
+Subject: [PATCH] vp9: pass lvalue std::span to absl::c_fill
+
+---
+ src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc b/src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
+index 078feeb..b3b14d7 100644
+--- a/src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
++++ b/src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
+@@ -42,7 +42,8 @@ void Vp9FrameBufferPool::Vp9FrameBuffer::SetSize(size_t size) {
+   data_.SetSize(size);
+   // libvpx requires the frame buffer callback to zero the memory it hands out.
+   if (size > old_size) {
+-    absl::c_fill(std::span(data_).subspan(old_size), 0);
++    auto new_data = std::span(data_).subspan(old_size);
++    absl::c_fill(new_data, 0);
+   }
+ }
+ 
+-- 
+2.56.1
+
